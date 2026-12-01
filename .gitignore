@@ -1,0 +1,17 @@
+# Never commit secrets or lab-specific junk
+*.conf.local
+*secret*
+*password*
+*.key
+*.pem
+*.token
+splunk-auth*
+# raw captures / exports that may hold real data
+*.evtx
+*.pcap
+*.cap
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+# keep screenshots, but review each one before committing

@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="AD Detection Lab" id="ad-detection-lab">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- VMnet2 host-only network container -->
+        <mxCell id="net" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#9e9e9e;dashed=1;dashPattern=6 4;verticalAlign=top;fontSize=14;fontStyle=1;fontColor=#555555;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1280" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="netlabel" value="Host-Only network &quot;VMnet2&quot; &#8212; 192.168.50.0/24" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontStyle=1;fontColor=#616161;" vertex="1" parent="1">
+          <mxGeometry x="40" y="92" width="1280" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Kali (attacker) -->
+        <mxCell id="kali" value="&lt;b&gt;Kali Linux&lt;/b&gt;&lt;br&gt;&lt;i&gt;Attacker&lt;/i&gt;&lt;br&gt;&lt;br&gt;192.168.50.30&lt;br&gt;&lt;br&gt;NetExec (nxc) &#8226; Nmap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecea;strokeColor=#d32f2f;fontColor=#222222;fontSize=13;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="90" y="170" width="270" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- Windows DC (target) -->
+        <mxCell id="dc" value="&lt;b&gt;Windows Server 2022&lt;/b&gt;&lt;br&gt;&lt;i&gt;Domain Controller (target)&lt;/i&gt;&lt;br&gt;&lt;br&gt;corp.maadalla.local&lt;br&gt;192.168.50.10&lt;br&gt;&lt;br&gt;Active Directory DS + DNS&lt;br&gt;Splunk Universal Forwarder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0fe;strokeColor=#1a73e8;fontColor=#222222;fontSize=13;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="545" y="170" width="270" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- Ubuntu Splunk (SIEM) -->
+        <mxCell id="siem" value="&lt;b&gt;Ubuntu 26.04 LTS&lt;/b&gt;&lt;br&gt;&lt;i&gt;SIEM / Indexer&lt;/i&gt;&lt;br&gt;&lt;br&gt;192.168.50.20&lt;br&gt;&lt;br&gt;Splunk Enterprise 10.6&lt;br&gt;(non-root splunk user)&lt;br&gt;Receiving on TCP 9997" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f4ea;strokeColor=#188038;fontColor=#222222;fontSize=13;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="170" width="270" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 1: Kali -> DC (attack) -->
+        <mxCell id="atk" value="&lt;b&gt;&#9312; SMB brute force&lt;/b&gt;&lt;br&gt;failed/success logons" style="endArrow=block;html=1;strokeColor=#d32f2f;strokeWidth=2.5;fontColor=#d32f2f;fontSize=12;rounded=0;" edge="1" parent="1" source="kali" target="dc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow 2: DC -> SIEM (logs) -->
+        <mxCell id="fwd" value="&lt;b&gt;&#9313; Universal Forwarder&lt;/b&gt;&lt;br&gt;Security events &#8594; TCP 9997" style="endArrow=block;html=1;strokeColor=#188038;strokeWidth=2.5;fontColor=#188038;fontSize=12;rounded=0;" edge="1" parent="1" source="dc" target="siem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Title -->
+        <mxCell id="title" value="AD Intrusion Detection Lab" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="40" y="34" width="1280" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
