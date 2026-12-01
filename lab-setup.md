@@ -1,4 +1,4 @@
-# Lab setup — and why each choice is the secure one
+﻿# Lab setup — and why each choice is the secure one
 
 This page is both the build guide and the reasoning. For a SOC interview you will be asked
 "why did you do it that way?" more than "what did you do?", so each step below has a **Why**.
@@ -132,4 +132,5 @@ type 3 = network, type 2 = interactive at the keyboard. For an RDP attack you ex
 ## Next: the detections
 
 With telemetry flowing, each attack becomes one page in [detections/](detections/). Start with
-[01-brute-force-rdp.md](detections/01-brute-force-rdp.md).
+[01-smb-logons.md](detections/01-smb-logons.md).
+
